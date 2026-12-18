@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Fashion.App" x:Class="Fashion.App.LookCard">
+  <Grid RowDefinitions="Auto,*" RowSpacing="14">
+    <Border Classes="rule"/>
+    <Grid Grid.Row="1" x:Name="Spread" ColumnDefinitions="1.15*,1*" ColumnSpacing="24" RowDefinitions="Auto,Auto">
+      <local:AspectFrame x:Name="BoardFrame" AspectRatio="1.52" MaxHeight="390">
+        <ContentControl x:Name="Board" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+      </local:AspectFrame>
+      <StackPanel x:Name="Info" Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+        <TextBlock x:Name="LookName" Classes="section"/><TextBlock x:Name="Description" Classes="subtle"/>
+        <WrapPanel x:Name="Pieces"/><TextBlock x:Name="Gaps" Classes="small"/>
+        <TextBlock x:Name="Amount" FontWeight="SemiBold"/>
+        <WrapPanel Margin="0,4,0,0">
+          <Button x:Name="SaveButton" Margin="0,0,8,6"/>
+          <Button x:Name="ReplaceButton" Content="Заменить вещь" Margin="0,0,0,6"/>
+        </WrapPanel>
+        <StackPanel x:Name="ReplacementPanel" IsVisible="False" Spacing="6">
+          <ComboBox x:Name="ReplacementItems" PlaceholderText="Выберите вещь" HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="Вещь для замены"/>
+          <WrapPanel>
+            <Button x:Name="ApplyReplacement" Content="Подобрать замену" IsEnabled="False" Margin="0,0,8,6"/>
+            <Button x:Name="RemoveItem" Content="Убрать из образа" IsEnabled="False" Margin="0,0,0,6"/>
+          </WrapPanel>
+        </StackPanel>
+        <TextBlock x:Name="Feedback" Classes="small" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

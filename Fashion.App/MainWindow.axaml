@@ -1,0 +1,139 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Fashion.App" x:Class="Fashion.App.MainWindow"
+        Title="FORMA — персональная подборка одежды" Width="1180" Height="820" MinWidth="360" MinHeight="470">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource Line}">
+      <Grid x:Name="Header" Margin="36,8" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" MaxWidth="1280">
+        <TextBlock x:Name="Masthead" Text="FORMA" FontSize="32" FontWeight="Black" LetterSpacing="-2" VerticalAlignment="Center"/>
+        <StackPanel x:Name="Navigation" Grid.Column="1" Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Classes="nav" Content="FOR YOU" Tag="Home" Click="Navigate"/>
+          <Button Classes="nav" Content="EXPLORE" Tag="Explore" Click="Navigate"/>
+          <Button Classes="nav" Content="LOOKS" Tag="Looks" Click="Navigate"/>
+          <Button Classes="nav" Content="SAVED" Tag="Saved" Click="Navigate"/>
+          <Button Classes="nav" Content="PROFILE" Tag="Profile" Click="Navigate"/>
+        </StackPanel>
+        <Button x:Name="CurrentUser" Grid.Column="2" Classes="plain" Content="Основной ▾" Click="OpenProfileMenu"/>
+      </Grid>
+    </Border>
+    <Border x:Name="Notice" Grid.Row="1" Background="{StaticResource Quiet}" IsVisible="False" Padding="16,4">
+      <Grid ColumnDefinitions="*,Auto"><TextBlock x:Name="NoticeText" VerticalAlignment="Center"/><Button Classes="plain" Grid.Column="1" Content="Закрыть" Click="DismissNotice"/></Grid>
+    </Border>
+    <ScrollViewer x:Name="PageScroll" Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+      <Grid x:Name="Pages" Margin="36,28,36,42" MaxWidth="1280">
+        <StackPanel x:Name="Home" Spacing="24">
+          <Grid x:Name="HomeSpread" ColumnDefinitions="0.85*,1.15*" RowDefinitions="Auto,Auto" ColumnSpacing="32">
+            <StackPanel Spacing="14" VerticalAlignment="Center" Margin="0,6,0,12">
+              <TextBlock Classes="kicker" Text="КАТАЛОГ НЕЗАВИСИМЫХ МАРОК"/>
+              <TextBlock x:Name="HeroTitle" Text="Ваша подборка" FontSize="66" FontWeight="SemiBold" LetterSpacing="-2.2"/>
+              <TextBlock x:Name="HomeIntro" Classes="subtle" MaxWidth="360" HorizontalAlignment="Left"/>
+              <WrapPanel>
+                <Button x:Name="HomeAction" Classes="primary" Margin="0,0,8,6" Click="OnHomeAction"/>
+                <Button x:Name="UpdatePreferences" Content="Обновить предпочтения" Margin="0,0,0,6" Click="StartQuiz"/>
+              </WrapPanel>
+            </StackPanel>
+            <Grid x:Name="HomeFeature" Grid.Column="1" RowDefinitions="Auto,Auto">
+              <local:AspectFrame AspectRatio="1.6" MaxHeight="370">
+                <ContentControl x:Name="FeaturedBoard" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+              </local:AspectFrame>
+              <Grid Grid.Row="1" Margin="0,7,0,0" ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="FeaturedName" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Classes="plain" Grid.Column="1" Content="Открыть образ →" Click="OpenFeatured"/>
+              </Grid>
+            </Grid>
+          </Grid>
+          <Border Classes="rule"/>
+          <Grid ColumnDefinitions="*,Auto"><TextBlock x:Name="HomeShelfTitle" Classes="section"/><Button Grid.Column="1" Classes="plain" Content="Весь каталог →" Tag="Explore" Click="Navigate"/></Grid>
+          <UniformGrid x:Name="HomeShelf" Columns="4"/>
+        </StackPanel>
+        <StackPanel x:Name="Explore" IsVisible="False" Spacing="16">
+          <TextBlock Classes="title" Text="Каталог вещей"/>
+          <TextBox x:Name="SearchBox" Width="340" MaxWidth="340" HorizontalAlignment="Left"
+                   Watermark="Название вещи или бренд" AutomationProperties.Name="Поиск по каталогу" TextChanged="SearchChanged"/>
+          <WrapPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Бренд"/><ComboBox x:Name="BrandFilter" Width="170" SelectionChanged="FilterChanged"/></StackPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Категория"/><ComboBox x:Name="CategoryFilter" Width="265" SelectionChanged="FilterChanged"/></StackPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Направление"/><ComboBox x:Name="GenderFilter" Width="170" SelectionChanged="FilterChanged"/></StackPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Бюджет на вещь"/><ComboBox x:Name="BudgetFilter" Width="140" SelectionChanged="FilterChanged"/></StackPanel>
+            <Button Margin="0,0,0,8" VerticalAlignment="Bottom" Classes="plain" Content="Сбросить" Click="ClearFilters"/>
+          </WrapPanel>
+          <Border Classes="rule"/><TextBlock x:Name="CatalogCount" Classes="subtle"/>
+          <UniformGrid x:Name="CatalogShelf" Columns="4"/>
+        </StackPanel>
+        <StackPanel x:Name="Looks" IsVisible="False" Spacing="16">
+          <TextBlock Classes="title" Text="Конструктор образов"/>
+          <WrapPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Характер"/><ComboBox x:Name="Mood" Width="195" SelectionChanged="OptionsChanged"/></StackPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Сезон"/><ComboBox x:Name="Season" Width="145" SelectionChanged="OptionsChanged"/></StackPanel>
+            <StackPanel Margin="0,0,10,8" Spacing="4"><TextBlock Classes="small" Text="Назначение"/><ComboBox x:Name="Occasion" Width="225" SelectionChanged="OptionsChanged"/></StackPanel>
+          </WrapPanel>
+          <WrapPanel x:Name="AnchorPanel"><TextBlock x:Name="AnchorText" VerticalAlignment="Center" Margin="0,0,12,0"/><Button Content="Убрать основу" Classes="plain" Click="ClearAnchor"/></WrapPanel>
+          <WrapPanel>
+            <Button x:Name="MoreLooks" Content="Другие варианты" Click="ShowMoreLooks" Margin="0,0,12,8"/>
+            <TextBlock x:Name="LooksFeedback" Classes="small" VerticalAlignment="Center" Margin="0,0,0,8"
+                       AutomationProperties.LiveSetting="Polite"/>
+          </WrapPanel>
+          <StackPanel x:Name="LookList" Spacing="22"/>
+        </StackPanel>
+        <StackPanel x:Name="Saved" IsVisible="False" Spacing="16">
+          <TextBlock Classes="title" Text="Избранное"/>
+          <TextBlock Classes="section" Text="Вещи"/><TextBlock x:Name="EmptySavedItems" Classes="subtle"/>
+          <UniformGrid x:Name="SavedShelf" Columns="4"/>
+          <Border Classes="rule"/><TextBlock Classes="section" Text="Образы"/>
+          <StackPanel x:Name="SavedLooks" Spacing="20"/>
+        </StackPanel>
+        <StackPanel x:Name="Profile" IsVisible="False" Spacing="15" MaxWidth="800" HorizontalAlignment="Left">
+          <TextBlock Classes="title" Text="Профиль вкуса"/>
+          <TextBlock x:Name="ProfileIntro" Classes="subtle"/>
+          <TextBlock Classes="section" Text="Стилистика"/><WrapPanel x:Name="StylePrefs"/>
+          <TextBlock Classes="section" Text="Цвета"/><WrapPanel x:Name="ColorPrefs"/>
+          <TextBlock Classes="section" Text="Силуэты"/><WrapPanel x:Name="ShapePrefs"/>
+          <TextBlock Classes="section" Text="Выразительность"/><WrapPanel x:Name="ExpressionPrefs"/>
+          <WrapPanel><Button x:Name="Retake" Classes="primary" Margin="0,0,8,8" Click="StartQuiz"/><Button Margin="0,0,0,8" Content="Сбросить предпочтения" Click="AskReset"/></WrapPanel>
+          <WrapPanel><Button Content="Переименовать профиль" Classes="plain" Margin="0,0,12,6" Click="RenameProfile"/><Button Content="Удалить профиль" Classes="plain" Click="DeleteProfile"/></WrapPanel>
+          <StackPanel x:Name="ResetPrompt" IsVisible="False" Spacing="6">
+            <TextBlock Text="Очистить ответы визуального теста? Избранные вещи и образы сохранятся."/>
+            <WrapPanel><Button Content="Сбросить" Margin="0,0,8,0" Click="ConfirmReset"/><Button Content="Отмена" Click="CancelReset"/></WrapPanel>
+          </StackPanel>
+          <Expander Header="Подробнее о рекомендациях">
+            <StackPanel Spacing="8"><TextBlock Classes="subtle" Text="Баллы признаков помогают сравнивать вещи. Отсутствие ответа даёт ноль."/><WrapPanel x:Name="WeightList"/></StackPanel>
+          </Expander>
+          <Expander Header="Управление данными">
+            <StackPanel Spacing="8"><TextBlock Classes="subtle" Text="Ответы и избранное сохраняются автоматически. Экспорт создаёт копию; импорт заменяет текущий профиль."/>
+              <TextBlock x:Name="ProfilePath" Classes="small"/>
+              <WrapPanel><Button Margin="0,0,8,8" Content="Экспорт JSON" Click="ExportState"/><Button Margin="0,0,0,8" Content="Импорт JSON" Click="ImportState"/></WrapPanel>
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+        <StackPanel x:Name="Detail" IsVisible="False" Spacing="14">
+          <Button Classes="plain" Content="← Назад" Click="GoBack"/>
+          <Grid x:Name="DetailSpread" ColumnDefinitions="1.15*,1*" RowDefinitions="Auto,Auto" ColumnSpacing="32">
+            <local:AspectFrame AspectRatio="0.75" MaxHeight="610">
+              <local:GarmentView x:Name="DetailArt"/>
+            </local:AspectFrame>
+            <StackPanel x:Name="DetailInfo" Grid.Column="1" Spacing="12" VerticalAlignment="Center">
+              <TextBlock x:Name="DetailBrand" Classes="kicker"/><TextBlock x:Name="DetailName" Classes="title"/>
+              <TextBlock x:Name="DetailPrice" FontSize="20"/><TextBlock x:Name="DetailReason" Classes="subtle"/>
+              <WrapPanel><Button Classes="primary" Margin="0,0,8,5" Content="С чем сочетать?" Click="PairItem"/><Button x:Name="Favorite" Margin="0,0,0,5" Click="ToggleFavorite"/></WrapPanel>
+              <Border Classes="rule"/><TextBlock x:Name="DetailFacts"/><TextBlock x:Name="DetailTags" Classes="subtle"/>
+              <Button x:Name="SourceLink" Classes="plain" Content="Оригинальная карточка ↗" Click="OpenSource"/>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+        <StackPanel x:Name="Quiz" IsVisible="False" Spacing="14">
+          <Button Classes="plain" Content="← Выйти из теста" Click="GoBack"/>
+          <Grid x:Name="QuizSpread" ColumnDefinitions="1.1*,1*" RowDefinitions="Auto,Auto" ColumnSpacing="32">
+            <local:AspectFrame x:Name="QuizFrame" AspectRatio="0.85" MaxHeight="520">
+              <local:GarmentView x:Name="QuizArt"/>
+            </local:AspectFrame>
+            <StackPanel x:Name="QuizInfo" Grid.Column="1" Spacing="14" VerticalAlignment="Center">
+              <TextBlock Classes="kicker" x:Name="QuizPosition"/><ProgressBar x:Name="QuizProgress" Height="3" Foreground="{StaticResource Ink}" Background="{StaticResource Line}"/>
+              <TextBlock Text="Нравится эта вещь?" Classes="title"/>
+              <TextBlock Classes="subtle" Text="Оцените цвет, силуэт и детали. Пропустите вещь, если сложно решить."/>
+              <WrapPanel><Button Classes="primary" Margin="0,0,8,6" Content="Нравится" Tag="1" Click="Answer"/><Button Margin="0,0,8,6" Content="Не нравится" Tag="-1" Click="Answer"/><Button Classes="plain" Margin="0,0,0,6" Content="Пропустить" Tag="0" Click="Answer"/></WrapPanel>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Grid>
+</Window>

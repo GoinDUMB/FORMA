@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Fashion.Core/Fashion.Core.csproj" />
+  <Project Path="Fashion.Checks/Fashion.Checks.csproj" />
+  <Project Path="Fashion.App/Fashion.App.csproj" />
+</Solution>

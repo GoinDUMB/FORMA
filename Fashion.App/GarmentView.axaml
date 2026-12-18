@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Fashion.App.GarmentView">
+  <Grid Background="White" ClipToBounds="True">
+    <Image x:Name="Picture" Stretch="Uniform" StretchDirection="Both"/>
+    <TextBlock x:Name="Missing" IsVisible="False" Classes="subtle" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Border x:Name="CaptionBox" Background="{StaticResource Quiet}" Margin="7" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+      <TextBlock x:Name="Caption" FontSize="10" Foreground="{StaticResource Muted}"/>
+    </Border>
+  </Grid>
+</UserControl>

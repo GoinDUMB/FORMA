@@ -1,0 +1,6 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Fashion.App.LookBoard">
+  <Grid x:Name="Composition" Background="White"
+        ColumnDefinitions="1.15*,1*,1.12*" RowDefinitions="2.15*,1*"
+        ColumnSpacing="10" RowSpacing="6"/>
+</UserControl>
